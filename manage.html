@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manage Books - St. Thomas Aquinas' Major Seminary</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', Arial, sans-serif;
+      background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 50%, #1a365d 100%);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Main Header */
+    .main-header {
+      text-align: center;
+      padding: 40px 20px 30px;
+      background: linear-gradient(135deg, #8b0000 0%, #a52a2a 50%, #8b0000 100%);
+      border-radius: 15px 15px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .main-header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .seminary-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: #ffd700;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+      letter-spacing: 2px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .seminary-location {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.9);
+      margin-top: 8px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sub Header */
+    .sub-header {
+      background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%);
+      padding: 25px 20px;
+      text-align: center;
+      border-bottom: 4px solid #ffd700;
+    }
+
+    .sub-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      color: white;
+      letter-spacing: 4px;
+      font-weight: 600;
+    }
+
+    .sub-header h2 span {
+      color: #ffd700;
+    }
+
+    .sub-header p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      overflow: hidden;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      padding: 25px 30px;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-bottom: 2px solid #dee2e6;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-btn {
+      padding: 14px 25px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-family: 'Inter', Arial, sans-serif;
+      background: white;
+      color: #1a365d;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(135deg, #8b0000 0%, #a52a2a 100%);
+      color: white;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(135deg, #8b0000 0%, #a52a2a 100%);
+      color: white;
+    }
+
+    /* Content Section */
+    .content {
+      padding: 30px;
+    }
+
+    /* Section Styles */
+    section {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e9ecef;
+    }
+
+    .section-header h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #1a365d;
+    }
+
+    .section-icon {
+      font-size: 1.8rem;
+    }
+
+    /* Form Styles */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1a365d;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+      max-width: 500px;
+      padding: 14px 18px;
+      font-size: 15px;
+      border: 2px solid #dee2e6;
+      border-radius: 10px;
+      background: white;
+      transition: all 0.3s ease;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: #8b0000;
+      box-shadow: 0 0 0 4px rgba(139, 0, 0, 0.1);
+    }
+
+    .form-group input::placeholder {
+      color: #adb5bd;
+    }
+
+    /* Action Buttons */
+    .action-btn {
+      padding: 14px 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      font-family: 'Inter', Arial, sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #8b0000 0%, #a52a2a 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+    }
+
+    .action-btn.primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(139, 0, 0, 0.4);
+    }
+
+    .action-btn.secondary {
+      background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(26, 54, 93, 0.3);
+    }
+
+    .action-btn.secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(26, 54, 93, 0.4);
+    }
+
+    .action-btn.danger {
+      background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+      color: white;
+      box-shadow: 0 4px 15px rgba(220, 53, 69, 0.3);
+    }
+
+    .action-btn.danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(220, 53, 69, 0.4);
+    }
+
+    .action-btn.small {
+      padding: 10px 20px;
+      font-size: 13px;
+    }
+
+    /* Search Box */
+    .search-box {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 25px;
+      flex-wrap: wrap;
+    }
+
+    .search-box input {
+      flex: 1;
+      min-width: 250px;
+      padding: 14px 18px;
+      font-size: 15px;
+      border: 2px solid #dee2e6;
+      border-radius: 10px;
+      background: white;
+      transition: all 0.3s ease;
+      font-family: 'Inter', Arial, sans-serif;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: #8b0000;
+      box-shadow: 0 0 0 4px rgba(139, 0, 0, 0.1);
+    }
+
+    /* Table Styles */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 12px;
+      border: 2px solid #e9ecef;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th {
+      background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%);
+      color: white;
+      padding: 16px 15px;
+      text-align: left;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.8rem;
+    }
+
+    th:first-child {
+      border-radius: 10px 0 0 0;
+    }
+
+    th:last-child {
+      border-radius: 0 10px 0 0;
+    }
+
+    td {
+      padding: 14px 15px;
+      border-bottom: 1px solid #e9ecef;
+      color: #333;
+      font-size: 0.9rem;
+    }
+
+    td input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 2px solid #dee2e6;
+      border-radius: 8px;
+      font-family: 'Inter', Arial, sans-serif;
+      transition: all 0.3s ease;
+    }
+
+    td input:focus {
+      outline: none;
+      border-color: #8b0000;
+      box-shadow: 0 0 0 3px rgba(139, 0, 0, 0.1);
+    }
+
+    tr:nth-child(even) {
+      background: #f8f9fa;
+    }
+
+    tr:hover {
+      background: linear-gradient(135deg, rgba(139, 0, 0, 0.05) 0%, rgba(139, 0, 0, 0.1) 100%);
+    }
+
+    /* Footer */
+    .page-footer {
+      background: linear-gradient(135deg, #1a365d 0%, #2d4a7c 100%);
+      padding: 20px;
+      text-align: center;
+      border-radius: 0 0 15px 15px;
+    }
+
+    .page-footer p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+    }
+
+    .page-footer a {
+      color: #ffd700;
+      text-decoration: none;
+    }
+
+    .page-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+
+      .main-header {
+        padding: 30px 15px 25px;
+      }
+
+      .nav-tabs {
+        padding: 20px;
+      }
+
+      .nav-btn {
+        flex: 1;
+        min-width: 120px;
+        text-align: center;
+        padding: 12px 15px;
+        font-size: 13px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      .search-box {
+        flex-direction: column;
+      }
+
+      .action-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Main Header -->
+  <header class="main-header">
+    <h1 class="seminary-name">ST. THOMAS AQUINAS' MAJOR SEMINARY</h1>
+    <p class="seminary-location">Bambui, Cameroon</p>
+  </header>
+
+  <!-- Sub Header -->
+  <div class="sub-header">
+    <h2>📚 <span>BOOK</span> MANAGEMENT</h2>
+    <p>Librarians Only</p>
+  </div>
+
+  <!-- Navigation Tabs -->
+  <div class="nav-tabs">
+    <button class="nav-btn active" onclick="show('add')">➕ Add Books</button>
+    <button class="nav-btn" onclick="show('edit')">✏️ Edit Books</button>
+    <button class="nav-btn" onclick="show('delete')">🗑️ Delete Books</button>
+  </div>
+
+  <!-- Content -->
+  <div class="content">
+    
+    <!-- ADD BOOK -->
+    <section id="add" class="active">
+      <div class="section-header">
+        <span class="section-icon">📖</span>
+        <h3>Add New Book</h3>
+      </div>
+      
+      <div class="form-group">
+        <label>Book Title</label>
+        <input id="addTitle" placeholder="Enter book title...">
+      </div>
+      
+      <div class="form-group">
+        <label>Author Name</label>
+        <input id="addAuthor" placeholder="Enter author name...">
+      </div>
+      
+      <div class="form-group">
+        <label>Classification Number</label>
+        <input id="addClass" placeholder="Enter classification number...">
+      </div>
+      
+      <button class="action-btn primary" onclick="addBook()">💾 Save Book</button>
+    </section>
+
+    <!-- EDIT BOOK -->
+    <section id="edit">
+      <div class="section-header">
+        <span class="section-icon">✏️</span>
+        <h3>Edit Existing Book</h3>
+      </div>
+      
+      <div class="search-box">
+        <input id="editSearch" placeholder="Search for a book to edit...">
+        <button class="action-btn secondary" onclick="searchEdit()">🔍 Search</button>
+      </div>
+      
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>📖 Title</th>
+              <th>✍️ Author</th>
+              <th>🔢 Classification</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="editResults"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DELETE BOOK -->
+    <section id="delete">
+      <div class="section-header">
+        <span class="section-icon">🗑️</span>
+        <h3>Delete Book</h3>
+      </div>
+      
+      <div class="search-box">
+        <input id="deleteSearch" placeholder="Search for a book to delete...">
+        <button class="action-btn secondary" onclick="searchDelete()">🔍 Search</button>
+      </div>
+      
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>📖 Title</th>
+              <th>✍️ Author</th>
+              <th>🔢 Classification</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="deleteResults"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="page-footer">
+    <p>© 2026 STAMS Library | <a href="index.html">Back to Library Home</a></p>
+  </footer>
+</div>
+
+<script>
+function show(id) {
+  // Remove active class from all buttons and sections
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+  ["add","edit","delete"].forEach(s => {
+    document.getElementById(s).classList.remove('active');
+  });
+  
+  // Add active class to clicked section and button
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+<script src="manage.js"></script>
+
+</body>
+</html>
